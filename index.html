@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diorama — your business, as a world</title>
+<meta name="description" content="Turn your business into a small 3D world you can send as one link. Free to build, opens on any phone.">
+<meta name="theme-color" content="#f7f4ed">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23122b20'/%3E%3Cpath d='M16 7l7 4v10l-7 4-7-4V11z' fill='none' stroke='%23e8d9a8' stroke-width='1.6'/%3E%3Cpath d='M9 11l7 4 7-4M16 15v10' fill='none' stroke='%23e8d9a8' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#/" aria-label="Diorama home">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <path d="M16 4l9 5v12l-9 5-9-5V9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M7 9l9 5 9-5M16 14v12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    </svg>
+    <span>Diorama</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#/" class="nav-link">Home</a>
+    <a href="#/build" class="btn btn-sm">Build a world</a>
+  </nav>
+</header>
+
+<main id="app">
+
+  <!-- HOME -->
+  <section id="view-home" class="view">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">One link. A whole business.</p>
+        <h1>Your business,<br>as a world.</h1>
+        <p class="lede">Type a few details and get a small 3D world you can send as a single link. It opens on any phone, no app, nothing to install.</p>
+        <div class="hero-actions">
+          <a href="#/build" class="btn btn-lg">Build your world</a>
+          <a href="#/w/demo" class="btn btn-lg btn-ghost">See one</a>
+        </div>
+        <p class="fine">Free to build. R249 once-off to have it published under your brand, on a short link of your own.</p>
+      </div>
+      <div class="hero-stage">
+        <div class="stage-card">
+          <div id="heroCanvas" class="canvas-host" aria-label="Example 3D world of a guest house"></div>
+          <div class="stage-label">
+            <span class="dot"></span>
+            <span>Diepkloof Guest House · Soweto</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="strip">
+      <div class="strip-item">
+        <h3>Tell us the basics</h3>
+        <p>Name, what you do, your colour. Under a minute.</p>
+      </div>
+      <div class="strip-item">
+        <h3>Watch it build</h3>
+        <p>The world appears as you type. Spin it, zoom in, change the light.</p>
+      </div>
+      <div class="strip-item">
+        <h3>Send one link</h3>
+        <p>WhatsApp, Instagram bio, a QR on the counter. It just opens.</p>
+      </div>
+    </section>
+
+    <section class="price-band">
+      <div class="price-card">
+        <p class="eyebrow">Keep it</p>
+        <p class="price"><span>R249</span> once-off</p>
+        <ul class="ticks">
+          <li>Published under your business name</li>
+          <li>A short link of your own</li>
+          <li>Enquiries land straight in your WhatsApp</li>
+          <li>We update it when your details change</li>
+        </ul>
+        <a href="#/build" class="btn btn-lg">Start building</a>
+        <p class="fine">Built and hosted by NahaLabs. No monthly fee, no app for your customers to download.</p>
+      </div>
+    </section>
+  </section>
+
+  <!-- BUILD -->
+  <section id="view-build" class="view" hidden>
+    <div class="build-wrap">
+      <div class="build-form">
+        <div class="build-head">
+          <p class="eyebrow">Build</p>
+          <h2>Your world</h2>
+        </div>
+
+        <label class="field">
+          <span>Business name</span>
+          <input id="f-name" type="text" maxlength="34" placeholder="Diepkloof Guest House" autocomplete="organization">
+        </label>
+
+        <fieldset class="field">
+          <legend>What do you run?</legend>
+          <div class="chips" id="f-type"></div>
+        </fieldset>
+
+        <div class="row2">
+          <label class="field">
+            <span>City or area</span>
+            <input id="f-city" type="text" maxlength="26" placeholder="Soweto">
+          </label>
+          <label class="field">
+            <span>WhatsApp number</span>
+            <input id="f-whatsapp" type="tel" inputmode="tel" maxlength="18" placeholder="072 123 4567">
+          </label>
+        </div>
+
+        <fieldset class="field">
+          <legend>Your colour</legend>
+          <div class="swatches" id="f-colour"></div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Three things to show</legend>
+          <div class="highlights" id="f-highlights"></div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Light</legend>
+          <div class="segmented" id="f-light">
+            <button type="button" data-dusk="0" class="on">Day</button>
+            <button type="button" data-dusk="1">Dusk</button>
+          </div>
+        </fieldset>
+
+        <button id="publish" class="btn btn-lg btn-block" type="button">Publish my world</button>
+        <p class="fine">Nothing is charged. You get a link you can send straight away.</p>
+      </div>
+
+      <div class="build-stage">
+        <div class="stage-card tall">
+          <div id="buildCanvas" class="canvas-host"></div>
+          <div class="stage-hint">Drag to spin · pinch to zoom</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORLD -->
+  <section id="view-world" class="view world-view" hidden>
+    <div id="worldCanvas" class="world-canvas"></div>
+    <div class="world-top">
+      <a class="world-brand" href="#/">
+        <svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true">
+          <path d="M16 4l9 5v12l-9 5-9-5V9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M7 9l9 5 9-5M16 14v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+        <span>Diorama</span>
+      </a>
+      <div class="world-title">
+        <h1 id="w-name">Your business</h1>
+        <p id="w-meta">City</p>
+      </div>
+    </div>
+    <div class="world-bottom">
+      <div class="world-chips" id="w-chips"></div>
+      <div class="world-actions">
+        <a id="w-whatsapp" class="btn btn-wa" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 2a8 8 0 016.9 12l-.3.5.8 2.9-3-.8-.5.3A8 8 0 1112 4zm-3.2 4.3c-.2 0-.5.1-.7.4-.2.3-.8.9-.8 2s.8 2.3.9 2.4c.1.2 1.5 2.4 3.7 3.3 1.8.7 2.2.6 2.6.5.4 0 1.3-.5 1.5-1s.2-.9.1-1l-1.5-.7c-.2-.1-.4-.1-.5.1l-.6.8c-.1.1-.3.2-.5.1a6.6 6.6 0 01-3.2-2.8c-.1-.2 0-.3.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.2-.2-.2-.3-.2z"/></svg>
+          Enquire on WhatsApp
+        </a>
+        <button id="w-share" class="btn btn-light" type="button">Share</button>
+      </div>
+    </div>
+    <div class="sheet" id="sheet" hidden>
+      <div class="sheet-inner">
+        <h3 id="sheet-title">Highlight</h3>
+        <p id="sheet-body"></p>
+        <button class="btn btn-sm btn-ghost" id="sheet-close" type="button">Close</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLISHED -->
+  <section id="view-published" class="view" hidden>
+    <div class="published">
+      <p class="eyebrow">Ready</p>
+      <h2>Your world is live.</h2>
+      <p class="lede">Send this link. It opens straight into your world on any phone.</p>
+      <div class="linkbox">
+        <input id="share-link" type="text" readonly>
+        <button id="copy-link" class="btn btn-sm" type="button">Copy</button>
+      </div>
+      <div class="published-actions">
+        <a id="open-world" class="btn btn-lg" href="#">Open it</a>
+        <a id="share-wa" class="btn btn-lg btn-ghost" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+      </div>
+      <div class="upsell">
+        <h3>Want it under your own name?</h3>
+        <p>For R249 once-off we publish it as <strong>diorama.nahalabs.co.za/your-business</strong>, with your details kept up to date. Same world, shorter link, your brand on it.</p>
+        <a id="order-link" class="btn btn-lg" href="#">Order it on WhatsApp</a>
+        <div class="claim" id="claim">
+          <p class="claim-label">Already paid? Paste your order code and it publishes itself.</p>
+          <div class="linkbox">
+            <input id="code" type="text" placeholder="DIORAMA-XXXXXX" autocapitalize="characters">
+            <button id="claim-btn" class="btn btn-sm" type="button">Publish</button>
+          </div>
+          <p class="fine" id="claim-msg">The code comes with your order. Publishing takes a few seconds and you get a short link with your name in it.</p>
+        </div>
+      </div>
+      <button id="edit-again" class="btn btn-sm btn-ghost" type="button">Keep editing</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <span>Diorama — a NahaLabs product</span>
+    <span>Johannesburg, South Africa</span>
+  </div>
+</footer>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
